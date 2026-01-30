@@ -25,6 +25,18 @@ cp .env.example .env
 # Edit .env with your MONGODB_URI and optional OPENAI_API_KEY
 ```
 
+**Sharing or recreating the exact environment**
+
+```bash
+# Capture current environment (run with venv activated)
+pip freeze > requirements.txt
+
+# Recreate environment elsewhere
+pip install -r requirements.txt
+```
+
+The repo’s `requirements.txt` is a pinned `pip freeze` snapshot so others get the same versions.
+
 ### 3. Create Vector Search Index in Atlas
 
 **IMPORTANT:** Before running the ingestion, you must create a vector search index in MongoDB Atlas.
